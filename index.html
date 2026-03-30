@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magnate Media House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0e0e0e;
+    --card: #141414;
+    --border: #1e1e1e;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #F5F0E8;
+    --muted: #888880;
+    --red: #C0392B;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .12s ease-out, width .2s, height .2s, opacity .2s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown .8s ease forwards;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    padding: 0.55rem 1.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .3s, color .3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 4rem 6rem 4rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp .8s .3s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 5.5vw, 6rem);
+    font-weight: 900;
+    line-height: 1.02;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp .9s .5s ease forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp .9s .7s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .9s .9s ease forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .3s, transform .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color .3s, color .3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-bg {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(to right, var(--black) 0%, transparent 40%),
+      linear-gradient(135deg, #1a0a00 0%, #0e0e0e 50%, #000d1a 100%);
+    z-index: 1;
+  }
+
+  .hero-graphic {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1.2s 1s ease forwards;
+  }
+
+  /* Decorative M monogram */
+  .monogram-ring {
+    position: relative;
+    width: 380px; height: 380px;
+  }
+  .monogram-ring::before, .monogram-ring::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    animation: spin 20s linear infinite;
+  }
+  .monogram-ring::before {
+    inset: 0; opacity: 0.3;
+  }
+  .monogram-ring::after {
+    inset: 20px; border-style: dashed; opacity: 0.12;
+    animation-direction: reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .monogram-inner {
+    position: absolute;
+    inset: 40px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .big-m {
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+    line-height: 1;
+    user-select: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 4rem;
+    display: flex; gap: 3rem;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeUp .9s 1.2s ease forwards;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* Ticker */
+  .ticker-wrap {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 0.7rem 0;
+    position: relative;
+    z-index: 5;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    padding: 0 3rem;
+    white-space: nowrap;
+  }
+  .ticker-dot {
+    color: rgba(0,0,0,0.4);
+    margin-left: -1.5rem;
+  }
+
+  /* SECTION BASE */
+  section { position: relative; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  .about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-left {}
+
+  .about-body {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-body strong { color: var(--white); font-weight: 500; }
+
+  .about-signature {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .signature-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold);
+  }
+  .signature-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color .3s, transform .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-dim);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .about-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .about-card:hover::before { opacity: 1; }
+
+  .about-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .about-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .about-card-text {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap; gap: 2rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 3rem 2.5rem;
+    transition: background .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: var(--card); }
+
+  .service-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color .3s;
+  }
+  .service-card:hover .service-number { color: var(--gold-dim); }
+
+  .service-icon-line {
+    width: 2rem;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+    transition: width .3s;
+  }
+  .service-card:hover .service-icon-line { width: 4rem; }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .service-text {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    color: var(--muted);
+    transition: border-color .3s, color .3s;
+  }
+  .service-card:hover .tag { border-color: var(--gold); color: var(--gold); }
+
+  /* FEATURED / PORTFOLIO */
+  .featured {
+    padding: 8rem 4rem;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+  }
+
+  .featured-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .feat-card {
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 340px;
+    padding: 2rem;
+    transition: transform .4s;
+  }
+  .feat-card:hover { z-index: 2; transform: scale(1.01); }
+
+  .feat-card-bg {
+    position: absolute; inset: 0;
+    background: var(--card);
+    transition: opacity .4s;
+  }
+
+  .feat-card-1 .feat-card-bg {
+    background: linear-gradient(135deg, #0d0800 0%, #1a1000 100%);
+  }
+  .feat-card-2 .feat-card-bg {
+    background: linear-gradient(135deg, #080010 0%, #100015 100%);
+  }
+  .feat-card-3 .feat-card-bg {
+    background: linear-gradient(135deg, #001008 0%, #001510 100%);
+  }
+
+  .feat-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  .feat-card-content { position: relative; z-index: 2; }
+
+  .feat-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .feat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .feat-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .feat-card-1 { grid-row: span 2; min-height: 500px; }
+  .feat-card-1 .feat-title { font-size: 1.8rem; }
+
+  /* DECORATIVE PATTERN */
+  .feat-pattern {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    width: 80px; height: 80px;
+    opacity: 0.15;
+    z-index: 1;
+  }
+
+  /* TESTIMONIALS / IMPACT */
+  .impact {
+    padding: 8rem 4rem;
+    background: var(--black);
+    text-align: center;
+  }
+
+  .impact-inner { max-width: 900px; margin: 0 auto; }
+
+  .impact-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--white);
+    margin: 3rem 0;
+    position: relative;
+  }
+  .impact-quote::before {
+    content: '\201C';
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -3rem; left: -2rem;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .impact-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .impact-author strong { color: var(--gold); }
+
+  .impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 6rem;
+  }
+  .metric-box {
+    background: var(--card);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .metric-unit {
+    font-size: 1.5rem;
+    color: var(--gold-light);
+  }
+  .metric-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* TEAM */
+  .team {
+    padding: 8rem 4rem;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+  }
+
+  .team-header { margin-bottom: 4rem; }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .team-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem 1.8rem;
+    text-align: center;
+    transition: border-color .3s, transform .3s;
+  }
+  .team-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+
+  .team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid var(--gold);
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .team-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .team-bio {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 8rem 4rem;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-left {}
+
+  .contact-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--gold);
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color .3s;
+    outline: none;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { min-height: 120px; }
+
+  .form-submit {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .3s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .footer-brand .nav-logo {
+    font-size: 1.8rem;
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    text-decoration: none;
+  }
+  .footer-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 260px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-social { display: flex; gap: 0.7rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: border-color .3s, color .3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  .footer-col-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a {
+    font-size: 0.83rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    padding: 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--deep);
+  }
+
+  .footer-bottom-gold { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    .hero-stats { left: 2rem; }
+    .about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .services, .featured, .impact, .team, .contact { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .feat-card-1 { grid-row: auto; }
+    .impact-metrics { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+    .footer-bottom { padding: 1rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .about-right { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .impact-metrics { grid-template-columns: 1fr 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .about-right { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; bottom: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Magnate<span> Media</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Zambia's Premier Media Powerhouse</p>
+    <h1 class="hero-title">
+      Telling Stories<br>That <em>Move</em><br>Zambia.
+    </h1>
+    <p class="hero-desc">
+      From sports analysis to brand amplification — Magnate Media House is where culture, content, and commerce converge across every platform that matters.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#work" class="btn-ghost">View Work</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-bg"></div>
+    <div class="hero-graphic">
+      <div class="monogram-ring">
+        <div class="monogram-inner">
+          <div class="big-m">M</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">600K+</div>
+      <div class="stat-label">Social Followers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years in Media</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">Monthly Reach</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Digital Media <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Sports Analysis <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Brand Partnerships <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Betting Insights <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Content Creation <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Live Events <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Zambia's Voice <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Entertainment <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Digital Media <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Sports Analysis <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Brand Partnerships <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Betting Insights <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Content Creation <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Live Events <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Zambia's Voice <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Entertainment <span class="ticker-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Built on <em>Ambition.</em><br>Powered by Influence.</h2>
+    <div class="about-body">
+      <p>
+        Magnate Media House is the media arm of the <strong>Magnate brand</strong> — one of Zambia's most recognised digital personalities, with over <strong>600,000 followers</strong> and a reputation forged on sports intelligence, strategic thinking, and community authority.
+      </p>
+      <p>
+        Born from the "Master of the Endgame Theory" philosophy, we bring the same precision and boldness to content creation, brand storytelling, and media production. Our platform bridges Zambia's sports culture, entertainment, and the fast-growing digital economy.
+      </p>
+      <p>
+        As the <strong>Official Brand Ambassador for 1xBet Zambia</strong>, Magnate understands what it means to connect brands with real audiences — authentically, powerfully, and at scale.
+      </p>
+    </div>
+    <div class="about-signature">
+      <div class="signature-name">Magnate</div>
+      <div class="signature-title">Founder & CEO — Magnate Media House</div>
+    </div>
+  </div>
+
+  <div class="about-right reveal">
+    <div class="about-card">
+      <div class="about-card-icon">🎯</div>
+      <div class="about-card-title">Mission</div>
+      <div class="about-card-text">To become Zambia's leading independent media brand — creating content that informs, entertains, and elevates our culture.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🌍</div>
+      <div class="about-card-title">Reach</div>
+      <div class="about-card-text">Multi-platform presence spanning Facebook, Telegram, TikTok, and beyond — reaching over a million Zambians monthly.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">📡</div>
+      <div class="about-card-title">Platform</div>
+      <div class="about-card-text">From live commentary and analysis to branded content series, we command every format the modern media landscape demands.</div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-icon">🤝</div>
+      <div class="about-card-title">Partnerships</div>
+      <div class="about-card-text">Strategic alliances with global and regional brands — including 1xBet — demonstrate our capacity to deliver at the highest level.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Crafting <em>Media</em> That<br>Demands Attention.</h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Start a Project →</a>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Sports Media & Analysis</h3>
+      <p class="service-text">Deep-dive sports commentary, match previews, betting insights, and analysis that Zambian fans trust. The Endgame Theory — applied to every fixture.</p>
+      <div class="service-tags">
+        <span class="tag">Football</span>
+        <span class="tag">Betting Tips</span>
+        <span class="tag">Live Coverage</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Brand Partnerships</h3>
+      <p class="service-text">Leverage Magnate's authentic authority to place your brand inside conversations that matter. Sponsored content, ambassadorships, and integrated campaigns.</p>
+      <div class="service-tags">
+        <span class="tag">Sponsorships</span>
+        <span class="tag">Ambassadors</span>
+        <span class="tag">Campaigns</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Digital Content Production</h3>
+      <p class="service-text">Video, written, and social-first content produced to the highest standard — from viral social posts to full brand narrative series.</p>
+      <div class="service-tags">
+        <span class="tag">Video</span>
+        <span class="tag">Social</span>
+        <span class="tag">Copywriting</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Podcast & Audio Media</h3>
+      <p class="service-text">Long-form conversation, expert panels, and topical audio content distributed across Telegram, Spotify, and emerging platforms in the Zambian market.</p>
+      <div class="service-tags">
+        <span class="tag">Podcasts</span>
+        <span class="tag">Telegram</span>
+        <span class="tag">Audio</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">05</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Events & Live Activations</h3>
+      <p class="service-text">Unforgettable live experiences — watch parties, fan events, press days — that bring the Magnate community together and amplify your brand in real life.</p>
+      <div class="service-tags">
+        <span class="tag">Watch Parties</span>
+        <span class="tag">Brand Events</span>
+        <span class="tag">PR</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">06</div>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Influencer & Creator Network</h3>
+      <p class="service-text">Access Zambia's growing creator economy through our network. We connect brands to the right voices and help creators monetise their audiences.</p>
+      <div class="service-tags">
+        <span class="tag">Influencers</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Monetisation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="featured" id="work">
+  <div class="featured-header reveal">
+    <div>
+      <p class="section-label">Featured Work</p>
+      <h2 class="section-title">Stories We've <em>Told.</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Collaborate →</a>
+  </div>
+
+  <div class="featured-grid reveal">
+    <div class="feat-card feat-card-1">
+      <div class="feat-card-bg"></div>
+      <div class="feat-card-overlay"></div>
+      <svg class="feat-pattern" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="48" stroke="#C9A84C" stroke-width="0.5"/>
+        <circle cx="50" cy="50" r="35" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="2" y1="50" x2="98" y2="50" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="50" y1="2" x2="50" y2="98" stroke="#C9A84C" stroke-width="0.5"/>
+      </svg>
+      <div class="feat-card-content">
+        <span class="feat-tag">Brand Partnership</span>
+        <h3 class="feat-title">1xBet Zambia — Brand Ambassador Campaign</h3>
+        <p class="feat-desc">Serving as the Official Brand Ambassador, Magnate drove national awareness for 1xBet through authentic sports content, reaching millions of Zambian bettors across all platforms.</p>
+      </div>
+    </div>
+
+    <div class="feat-card feat-card-2">
+      <div class="feat-card-bg"></div>
+      <div class="feat-card-overlay"></div>
+      <div class="feat-card-content">
+        <span class="feat-tag">Sports Analysis</span>
+        <h3 class="feat-title">AFCON & CAF Champions League Coverage</h3>
+        <p class="feat-desc">Daily analysis series that became the go-to source for Zambian football fans during continental tournaments.</p>
+      </div>
+    </div>
+
+    <div class="feat-card feat-card-3">
+      <div class="feat-card-bg"></div>
+      <div class="feat-card-overlay"></div>
+      <div class="feat-card-content">
+        <span class="feat-tag">Community</span>
+        <h3 class="feat-title">Telegram Community — betMagnate</h3>
+        <p class="feat-desc">A thriving Telegram channel delivering daily insights, tips, and community-driven sports conversation to thousands of subscribers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="impact-inner">
+    <p class="section-label reveal">The Philosophy</p>
+    <blockquote class="impact-quote reveal">
+      In media, as in sport — the endgame is everything. Every piece of content, every partnership, every story we tell is a move calculated to win. For our audience. For our partners. For Zambia.
+    </blockquote>
+    <p class="impact-author reveal">— <strong>Magnate</strong>, Founder & CEO</p>
+
+    <div class="impact-metrics reveal">
+      <div class="metric-box">
+        <div class="metric-num">600<span class="metric-unit">K+</span></div>
+        <div class="metric-label">Facebook Followers</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">1<span class="metric-unit">M+</span></div>
+        <div class="metric-label">Monthly Reach</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">5<span class="metric-unit">+</span></div>
+        <div class="metric-label">Brand Partners</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">100<span class="metric-unit">%</span></div>
+        <div class="metric-label">Zambia-Focused</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="team-header reveal">
+    <p class="section-label">The Team</p>
+    <h2 class="section-title">People Behind<br>the <em>Mission.</em></h2>
+  </div>
+
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar">M</div>
+      <div class="team-name">Magnate</div>
+      <div class="team-role">Founder & CEO</div>
+      <div class="team-bio">Zambia's most influential sports personality. Telecoms engineer, nuclear physicist, and master strategist behind the Endgame Theory.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">C</div>
+      <div class="team-name">Content Team</div>
+      <div class="team-role">Creators & Analysts</div>
+      <div class="team-bio">A dedicated team of writers, video producers, and data analysts turning sports intelligence into compelling content daily.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">P</div>
+      <div class="team-name">Partnerships</div>
+      <div class="team-role">Brand & Commercial</div>
+      <div class="team-bio">Connecting brands to Zambia's most engaged audiences through strategic placements, sponsorships, and ambassador programs.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">D</div>
+      <div class="team-name">Digital Ops</div>
+      <div class="team-role">Tech & Distribution</div>
+      <div class="team-bio">Managing our multi-platform presence — from Facebook and TikTok to Telegram — ensuring content reaches the right people at the right time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <p class="section-label">Work With Us</p>
+    <h2 class="section-title">Ready to Make<br>Your <em>Move?</em></h2>
+    <p class="contact-body">
+      Whether you're a brand looking for authentic reach, a creator wanting to grow, or a media partner ready to collaborate — we want to hear from you.
+    </p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">✉</div>
+        <span>dynamicsmagnate@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <span>Telegram: @betMagnate</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <span>Lusaka, Zambia</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Your name" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Enquiry Type</label>
+        <select class="form-input" style="appearance:none; cursor:pointer;">
+          <option value="">Select a service...</option>
+          <option>Brand Partnership</option>
+          <option>Sports Analysis Content</option>
+          <option>Digital Content Production</option>
+          <option>Events & Activations</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell us about your project or idea..."></textarea>
+      </div>
+      <button class="form-submit" type="submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Magnate<span> Media</span></a>
+    <p class="footer-desc">Zambia's leading independent media brand. Where culture, content, and commerce converge.</p>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/MagnateMediaZm" class="social-link" target="_blank">f</a>
+      <a href="https://t.me/betMagnate" class="social-link" target="_blank">✈</a>
+      <a href="#" class="social-link">▶</a>
+      <a href="#" class="social-link">⊹</a>
+    </div>
+  </div>
+
+  <div>
+    <h4 class="footer-col-title">Services</h4>
+    <ul class="footer-links">
+      <li><a href="#">Sports Analysis</a></li>
+      <li><a href="#">Brand Partnerships</a></li>
+      <li><a href="#">Content Production</a></li>
+      <li><a href="#">Podcasts & Audio</a></li>
+      <li><a href="#">Events</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="footer-col-title">Company</h4>
+    <ul class="footer-links">
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 class="footer-col-title">Follow</h4>
+    <ul class="footer-links">
+      <li><a href="https://www.facebook.com/MagnateMediaZm" target="_blank">Facebook</a></li>
+      <li><a href="https://t.me/betMagnate" target="_blank">Telegram</a></li>
+      <li><a href="#">TikTok</a></li>
+      <li><a href="#">YouTube</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2025 <span class="footer-bottom-gold">Magnate Media House</span>. All rights reserved.</span>
+  <span>Lusaka, Zambia — <span class="footer-bottom-gold">Master the Endgame.</span></span>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .service-card, .team-card, .about-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '0.3'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.5'; });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth scroll nav
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2d5a27';
+    btn.style.color = '#8edd85';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.style.color = ''; e.target.reset(); }, 3000);
+  }
+
+  // Counter animation
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const dur = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / dur, 1);
+      const val = Math.floor(progress * target);
+      el.parentElement.innerHTML = val + '<span class="metric-unit">' + suffix + '</span>';
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const metricsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const boxes = e.target.querySelectorAll('.metric-num');
+        const data = [[600,'K+'],[1,'M+'],[5,'+'],[100,'%']];
+        boxes.forEach((box, i) => animateCounter(box, data[i][0], data[i][1]));
+        metricsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const metricsEl = document.querySelector('.impact-metrics');
+  if (metricsEl) metricsObserver.observe(metricsEl);
+</script>
+</body>
+</html>
